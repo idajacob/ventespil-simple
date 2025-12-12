@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ventetidsspil</title>
+  <link rel="stylesheet" href="./styles.css?v=2" />
+</head>
+
+<body>
+  <header class="topbar">
+    <h1>Ventetidsspil</h1>
+    <nav class="tabs" aria-label="Vælg spil">
+      <button class="tab active" data-view="snakeView">Snake</button>
+      <button class="tab" data-view="puzzleView">Sliding puzzle</button>
+      <button class="tab" data-view="wordleView">Wordle (DA)</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- SNAKE -->
+    <section id="snakeView" class="view">
+      <h2>Snake</h2>
+      <div class="controls">
+        <button id="snakeToggle" type="button">Start</button>
+        <button id="snakeReset" type="button">Restart</button>
+        <div class="meta">Score: <span id="snakeScore">0</span></div>
+      </div>
+
+      <canvas id="snakeCanvas" width="400" height="400" aria-label="Snake spil" role="img"></canvas>
+
+      <div class="dpad" aria-label="Mobil kontrol">
+        <button type="button" class="dpad-btn" data-dir="up">↑</button>
+        <button type="button" class="dpad-btn" data-dir="left">←</button>
+        <button type="button" class="dpad-btn" data-dir="down">↓</button>
+        <button type="button" class="dpad-btn" data-dir="right">→</button>
+      </div>
+
+      <p class="hint">Styr med piletaster. (Mobil: brug knapperne under spillet.)</p>
+    </section>
+
+    <!-- PUZZLE -->
+    <section id="puzzleView" class="view hidden">
+      <h2>Sliding puzzle</h2>
+      <div class="controls">
+        <label>
+          Størrelse
+          <select id="puzzleSize">
+            <option value="3">3×3</option>
+            <option value="4" selected>4×4</option>
+          </select>
+        </label>
+        <button id="puzzleNew" type="button">Nyt spil</button>
+        <div class="meta" id="puzzleStatus" aria-live="polite"></div>
+      </div>
+      <div id="puzzleBoard" class="puzzle" role="grid" aria-label="Sliding puzzle"></div>
+      <p class="hint">Klik på en brik ved siden af det tomme felt for at flytte.</p>
+    </section>
+
+    <!-- WORDLE -->
+    <section id="wordleView" class="view hidden">
+      <h2>Wordle (dansk)</h2>
+      <div class="controls">
+        <button id="wordleNew" type="button">Nyt ord</button>
+        <div class="meta" id="wordleMsg" aria-live="polite"></div>
+      </div>
+      <div id="wordleBoard" class="wordleBoard" aria-label="Wordle bræt"></div>
+      <div id="wordleKeyboard" class="keyboard" aria-label="Tastatur"></div>
+      <p class="hint">5 bogstaver. 6 forsøg. Grøn=gul=grå som normalt.</p>
+    </section>
+  </main>
+
+  <script src="./ui.js?v=2"></script>
+  <script src="./snake.js?v=2"></script>
+  <script src="./puzzle.js?v=2"></script>
+  <script src="./wordle-da.js?v=2"></script>
+</body>
+</html>
